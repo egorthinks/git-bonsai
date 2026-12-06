@@ -27,7 +27,7 @@ The older your account and the richer your history, the bigger and denser your b
 It keeps growing as you keep committing.
 
 > ### 🎮 Try it right now — no install
-> Type any username into the **[playground](https://egorthinks.github.io/git-bonsai/)**
+> Type any username into the **[playground](https://www.egorthinks.com/bonsai)**
 > and meet its tree in your browser: it grows from seed before your eyes,
 > sways in the wind, changes with the seasons, and you can download the
 > PNG/GIF on the spot. Public data only — the Action sees more.
