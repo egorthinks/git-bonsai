@@ -75,3 +75,5 @@ grid(
   ['spring', 'summer', 'autumn', 'winter'].map((season) => ({ fixture: 'veteran', season })),
   4, 'seasons.png',
 );
+
+require('./render-new-year');

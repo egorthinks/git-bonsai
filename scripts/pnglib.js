@@ -20,7 +20,7 @@ function tree(metrics, season = 'summer') {
   applyThickness(skel, dna);
   const pal = buildPalette(dna.palettes, dna.species, season);
   const frame = renderFrame(dna, skel, { growthT: 1, windPhase: null });
-  return { frame, pal, dna };
+  return { frame, pal, dna, skel };
 }
 
 function crc32(buf) {

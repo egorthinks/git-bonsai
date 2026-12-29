@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Frame = exports.CLS_OUTLINE = exports.CLS_SOIL = exports.CLS_POT = exports.CLS_FLOWER = exports.CLS_CANOPY = exports.CLS_DEAD = exports.CLS_WOOD = exports.CLS_EMPTY = void 0;
+exports.Frame = exports.CLS_DECOR = exports.CLS_OUTLINE = exports.CLS_SOIL = exports.CLS_POT = exports.CLS_FLOWER = exports.CLS_CANOPY = exports.CLS_DEAD = exports.CLS_WOOD = exports.CLS_EMPTY = void 0;
 exports.fitBox = fitBox;
 exports.cropFrame = cropFrame;
 exports.bresenham = bresenham;
@@ -14,6 +14,7 @@ exports.CLS_FLOWER = 4;
 exports.CLS_POT = 5;
 exports.CLS_SOIL = 6;
 exports.CLS_OUTLINE = 7;
+exports.CLS_DECOR = 8;
 class Frame {
     w;
     h;

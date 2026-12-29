@@ -61,13 +61,14 @@ function encodeGif(frames, w, h, palette, opts) {
     const out = [];
     const push = (...b) => out.push(...b);
     const push16 = (v) => push(v & 0xff, (v >> 8) & 0xff);
-    // header + logical screen descriptor (32-color global table)
+    // The optional holiday palette uses a larger global color table.
+    const minCodeSize = Math.ceil(Math.log2(palette.length / 3));
     for (const c of 'GIF89a')
         push(c.charCodeAt(0));
     push16(w);
     push16(h);
-    push(0xf4, 0, 0); // GCT present, 8-bit color res, 2^(4+1)=32 entries
-    for (let i = 0; i < 32 * 3; i++)
+    push(0xf0 | (minCodeSize - 1), 0, 0);
+    for (let i = 0; i < (1 << minCodeSize) * 3; i++)
         push(palette[i] ?? 0);
     // NETSCAPE loop extension
     push(0x21, 0xff, 0x0b);
@@ -76,7 +77,6 @@ function encodeGif(frames, w, h, palette, opts) {
     push(0x03, 0x01);
     push16(opts.loops ?? 0);
     push(0x00);
-    const minCodeSize = 5;
     frames.forEach((frame, fi) => {
         // graphic control: dispose-to-background + transparency
         push(0x21, 0xf9, 0x04, 0x09);

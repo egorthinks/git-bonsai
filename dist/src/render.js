@@ -138,6 +138,8 @@ function renderFrame(dna, skel, opts = {}) {
     (0, foliage_1.outlinePass)(frame, palette_1.OUTLINE);
     if (phase !== null)
         (0, foliage_1.drawPetals)(frame, dna, skel, phase);
+    if (t === 1)
+        opts.decorations?.(frame, sway, phase ?? 0);
     return frame;
 }
 /**

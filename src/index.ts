@@ -1,3 +1,4 @@
+import { holidayPalette, NewYearMode, planNewYear, resolveNewYear } from './newYear';
 import { Metrics, BonsaiDNA, Season } from './types';
 import { makeRng } from './seed';
 import { deriveDna } from './dna';
@@ -27,6 +28,8 @@ export interface BonsaiOutput {
 
 export interface GenerateOptions {
   scale?: number;
+  /** Defaults to the one-off 2026/27 event, independently of leaf season. */
+  newYear?: NewYearMode;
   windFrameCount?: number;
   growthFrameCount?: number;
   /**
@@ -50,11 +53,15 @@ export function generate(metrics: Metrics, opts: GenerateOptions = {}): BonsaiOu
   applyThickness(skel, dna);
   const season: Season =
     !opts.season || opts.season === 'auto' ? seasonFromDate(metrics.fetchedAt) : opts.season;
-  const palette = buildPalette(dna.palettes, dna.species, season);
+  const base = buildPalette(dna.palettes, dna.species, season);
 
   const still = renderFrame(dna, skel, { growthT: 1, windPhase: null });
-  const wind = windFrames(dna, skel, opts.windFrameCount ?? 24);
-  const growth = growthFrames(dna, skel, opts.growthFrameCount ?? 44);
+  const theme = resolveNewYear(dna.species, metrics.fetchedAt, opts.newYear);
+  const decorations = theme && planNewYear(still, seedKey, skel.groundY, theme, metrics.maxStreak);
+  const palette = decorations ? holidayPalette(base, seedKey) : base;
+  decorations?.(still, x => x, 0);
+  const wind = windFrames(dna, skel, opts.windFrameCount ?? 24, decorations);
+  const growth = growthFrames(dna, skel, opts.growthFrameCount ?? 44, decorations);
 
   // adaptive box: crop the fixed stage to the tree's real extent so a small
   // bonsai ships in a small image instead of swimming in empty air. One box

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.seasonFromDate = exports.synthMetrics = exports.loadFixture = exports.fetchMetrics = void 0;
 exports.generate = generate;
+const newYear_1 = require("./newYear");
 const seed_1 = require("./seed");
 const dna_1 = require("./dna");
 const skeleton_1 = require("./skeleton");
@@ -30,10 +31,14 @@ function generate(metrics, opts = {}) {
     const skel = (0, skeleton_1.buildSkeleton)(dna, rng);
     (0, thickness_1.applyThickness)(skel, dna);
     const season = !opts.season || opts.season === 'auto' ? (0, palette_1.seasonFromDate)(metrics.fetchedAt) : opts.season;
-    const palette = (0, palette_1.buildPalette)(dna.palettes, dna.species, season);
+    const base = (0, palette_1.buildPalette)(dna.palettes, dna.species, season);
     const still = (0, render_1.renderFrame)(dna, skel, { growthT: 1, windPhase: null });
-    const wind = (0, animate_1.windFrames)(dna, skel, opts.windFrameCount ?? 24);
-    const growth = (0, animate_1.growthFrames)(dna, skel, opts.growthFrameCount ?? 44);
+    const theme = (0, newYear_1.resolveNewYear)(dna.species, metrics.fetchedAt, opts.newYear);
+    const decorations = theme && (0, newYear_1.planNewYear)(still, seedKey, skel.groundY, theme, metrics.maxStreak);
+    const palette = decorations ? (0, newYear_1.holidayPalette)(base, seedKey) : base;
+    decorations?.(still, x => x, 0);
+    const wind = (0, animate_1.windFrames)(dna, skel, opts.windFrameCount ?? 24, decorations);
+    const growth = (0, animate_1.growthFrames)(dna, skel, opts.growthFrameCount ?? 44, decorations);
     // adaptive box: crop the fixed stage to the tree's real extent so a small
     // bonsai ships in a small image instead of swimming in empty air. One box
     // for all outputs, measured across every frame (wind sway, falling petals),

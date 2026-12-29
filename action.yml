@@ -23,6 +23,9 @@ inputs:
   season:
     description: 'Leaf palette season: spring/summer/autumn/winter, or "auto" to follow the calendar'
     default: 'auto'
+  new-year:
+    description: 'Decorations: auto for the 2026/27 event, off to opt out, or classic/frost/lantern/crimson/vintage to pin a theme'
+    default: 'auto'
 outputs:
   style:
     description: 'The earned bonsai style (chokkan, fukinagashi, sokan, ...)'

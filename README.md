@@ -2,8 +2,26 @@
 
 **Grow a one-of-a-kind pixel-art bonsai from your GitHub history.**
 
+<table align="center">
+<tr><td align="center">
+<h2>🎄 New Year in the bonsai garden</h2>
+<strong>December 29, 2026 – February 6, 2027 · UTC</strong>
+<br><br>
+<img src="assets/new-year.gif" width="960" alt="Snow falls behind three swaying bonsai. A pine wears red baubles, a cherry glows with lanterns, and a juniper sparkles with frost." />
+<br><br>
+<strong>Which ornaments will your tree get?</strong><br>
+Pines get classic baubles, cherries glow with lanterns, and junipers wear frost.<br>
+Look for crimson and gold on maples and vintage glass on elms.
+<br><br>
+Already using <code>egorthinks/git-bonsai@v1</code>? Your next daily run during the event decorates your tree automatically.<br>
+The first run on or after February 7 brings back your regular bonsai.
+<br><br>
+<a href="#install-3-lines-of-yaml"><strong>Grow your bonsai</strong></a> · <a href="#action-inputs">Choose a theme</a> · <a href="#local-preview-no-push-no-token-needed">Preview locally</a>
+</td></tr>
+</table>
+
 <p align="center">
-  <a href="https://egorthinks.github.io/git-bonsai/"><img src="https://img.shields.io/badge/%E2%96%B6%20playground-try%20it%20live-2ea44f?style=flat-square" alt="Try the playground live" /></a>
+  <a href="https://www.egorthinks.com/bonsai"><img src="https://img.shields.io/badge/%E2%96%B6%20playground-try%20it%20live-2ea44f?style=flat-square" alt="Try the playground live" /></a>
   <a href="../../releases"><img src="https://img.shields.io/github/v/tag/egorthinks/git-bonsai?sort=semver&style=flat-square&label=version&color=2ea44f" alt="Latest version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/egorthinks/git-bonsai?style=flat-square&color=2ea44f" alt="MIT license" /></a>
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/egorthinks/git-bonsai?style=flat-square&logo=github&color=2ea44f" alt="GitHub stars" /></a>
@@ -16,10 +34,6 @@
   <img src="https://img.shields.io/badge/output-deterministic-1f6feb?style=flat-square" alt="Deterministic output" />
   <img src="https://img.shields.io/badge/pixel%20art-100%25%20procedural-ff69b4?style=flat-square" alt="100% procedural pixel art" />
   <a href="../../pulls"><img src="https://img.shields.io/badge/PRs-welcome-2ea44f?style=flat-square" alt="PRs welcome" /></a>
-</p>
-
-<p align="center">
-  <img src="assets/bonsai-growth.gif" width="384" alt="A procedurally generated pixel-art bonsai growing from a seed" />
 </p>
 
 Every account grows exactly one tree — deterministic, procedural, 16-bit style.
@@ -42,6 +56,10 @@ It keeps growing as you keep committing.
 > the trees of Linus, Guido and other keepers of legendary histories.
 
 ## Gallery
+
+<p align="center">
+  <img src="assets/bonsai-growth.gif" width="384" alt="A procedurally generated pixel-art bonsai growing from a seed" />
+</p>
 
 Same stats, six different souls — the seed (your username) decides the tree's character:
 
@@ -183,6 +201,11 @@ The action writes and commits four files: `bonsai.svg` (static), `bonsai.png`,
 | `commit` | `true` | commit & push the result |
 | `commit-message` | `chore: tend the bonsai 🌳` | |
 | `season` | `auto` | `spring`/`summer`/`autumn`/`winter`, or `auto` to follow the calendar |
+| `new-year` | `auto` | `auto` follows the event dates, `off` skips decorations, and `classic`, `frost`, `lantern`, `crimson` or `vintage` pins a theme year-round |
+
+The New Year event follows the UTC calendar even if you pin a leaf season.
+A best streak of **100 days** earns a gold star pendant when there's room
+for a second ornament.
 
 ## Local preview (no push, no token needed)
 
@@ -190,6 +213,7 @@ The action writes and commits four files: `bonsai.svg` (static), `bonsai.png`,
 npx git-bonsai --user yourname --token $GITHUB_TOKEN   # real data
 npx git-bonsai --synth yourname                        # offline demo
 npx git-bonsai --synth yourname --season autumn        # try a season
+npx git-bonsai --synth yourname --new-year lantern     # preview a theme on any date
 ```
 
 ## How it works
@@ -214,7 +238,7 @@ encode    hand-rolled GIF89a (LZW) + PNG + SVG snapshot
 **Determinism is a hard guarantee:** the same username with the same metrics
 produces bit-identical bytes on every run. No `Math.random()` anywhere —
 only the seeded PRNG. Real pixel art too: everything is rendered onto a small
-integer buffer with a fixed 32-color palette, then upscaled nearest-neighbor.
+integer buffer with a 32-color palette (64 slots for decorated trees), then upscaled nearest-neighbor.
 
 ## Develop
 
@@ -227,7 +251,7 @@ npm run demo      # render fixtures/veteran.json into out/
 `dist/` is committed intentionally — the GitHub Action runs straight from it
 without an install step. `node scripts/render-assets.js` regenerates every
 image in `assets/` from the fixtures. `node scripts/build-playground.js`
-rebundles the engine for the browser [playground](https://egorthinks.github.io/git-bonsai/)
+rebundles the engine for the browser [playground](https://www.egorthinks.com/bonsai)
 (`docs/`, served by GitHub Pages) — same code, so the same account grows the
 same tree everywhere. See [ROADMAP.md](ROADMAP.md) for the
 design notes behind the growth rules.

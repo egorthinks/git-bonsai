@@ -1,6 +1,6 @@
 {
   "name": "git-bonsai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Deterministic procedural pixel-art bonsai grown from your GitHub history",
   "license": "MIT",
   "repository": "github:egorthinks/git-bonsai",

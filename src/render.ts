@@ -1,3 +1,4 @@
+import type { Decorations } from './newYear';
 import { BonsaiDNA } from './types';
 import { makeRng, clamp } from './seed';
 import { makeSimplex, makeBark, Noise2 } from './noise';
@@ -13,6 +14,7 @@ import { drawFoliage, drawPetals, outlinePass, Sway } from './foliage';
 export interface RenderOpts {
   /** Growth time 0..1; 1 = fully grown. */
   growthT?: number;
+  decorations?: Decorations;
   /** Wind phase in radians, or null for a perfectly still frame. */
   windPhase?: number | null;
 }
@@ -153,6 +155,7 @@ export function renderFrame(dna: BonsaiDNA, skel: Skeleton, opts: RenderOpts = {
   drawFoliage(frame, dna, skel, t, sway, rng, noise);
   outlinePass(frame, OUTLINE);
   if (phase !== null) drawPetals(frame, dna, skel, phase);
+  if (t === 1) opts.decorations?.(frame, sway, phase ?? 0);
   return frame;
 }
 

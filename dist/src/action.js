@@ -37,6 +37,7 @@ const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const child_process_1 = require("child_process");
 const index_1 = require("./index");
+const newYear_1 = require("./newYear");
 const data_1 = require("./data");
 function input(name) {
     return (process.env['INPUT_' + name.replace(/ /g, '_').toUpperCase()] ?? '').trim();
@@ -57,7 +58,11 @@ async function run() {
     const season = (input('season') || 'auto');
     console.log(`growing bonsai for @${user} ...`);
     const metrics = await (0, data_1.fetchMetrics)(user, token);
-    const out = (0, index_1.generate)(metrics, { season });
+    const mode = input('new-year') || 'auto';
+    const newYear = newYear_1.modes.find(value => value === mode);
+    if (!newYear)
+        throw new Error('new-year expects ' + newYear_1.modes.join(' | '));
+    const out = (0, index_1.generate)(metrics, { season, newYear });
     // expose the tree's identity to later workflow steps
     if (process.env.GITHUB_OUTPUT) {
         fs.appendFileSync(process.env.GITHUB_OUTPUT, `style=${out.dna.style}\nspecies=${out.dna.species}\nsize-class=${out.dna.sizeClass}\n`);

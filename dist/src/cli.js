@@ -34,6 +34,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
+const newYear_1 = require("./newYear");
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const index_1 = require("./index");
@@ -51,6 +52,7 @@ Options:
   --synth    Fabricate deterministic demo metrics from a name (offline)
   --out      Output directory (default: output)
   --scale    Integer upscale factor for SVG/PNG (default: 3)
+  --new-year Decorations: ${newYear_1.modes.join(' | ')} (default: auto)
   --season   spring | summer | autumn | winter | auto (default: auto,
              derived from the metrics date — deterministic per input)
 
@@ -70,6 +72,11 @@ async function main() {
     const synth = arg('synth');
     const outDir = arg('out') ?? 'output';
     const scale = Number(arg('scale') ?? 3);
+    const newYear = newYear_1.modes.find(theme => theme === arg('new-year'));
+    if (process.argv.includes('--new-year') && !newYear) {
+        process.stderr.write('error: --new-year expects ' + newYear_1.modes.join(' | ') + '\n');
+        process.exit(1);
+    }
     const season = arg('season') ?? 'auto';
     if (!['spring', 'summer', 'autumn', 'winter', 'auto'].includes(season)) {
         process.stderr.write(`error: unknown season "${season}"\n`);
@@ -95,7 +102,7 @@ async function main() {
         process.exit(1);
     }
     const started = Date.now();
-    const out = (0, index_1.generate)(metrics, { scale, season: season });
+    const out = (0, index_1.generate)(metrics, { scale, newYear, season: season });
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'bonsai.svg'), out.svg);
     fs.writeFileSync(path.join(outDir, 'bonsai.png'), out.png);

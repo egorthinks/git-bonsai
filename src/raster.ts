@@ -7,6 +7,7 @@ export const CLS_FLOWER = 4;
 export const CLS_POT = 5;
 export const CLS_SOIL = 6;
 export const CLS_OUTLINE = 7;
+export const CLS_DECOR = 8;
 
 export class Frame {
   readonly w: number;

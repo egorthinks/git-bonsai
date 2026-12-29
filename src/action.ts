@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { execSync } from 'child_process';
 import { generate, Season } from './index';
+import { modes } from './newYear';
 import { fetchMetrics } from './data';
 
 function input(name: string): string {
@@ -25,7 +26,10 @@ async function run(): Promise<void> {
 
   console.log(`growing bonsai for @${user} ...`);
   const metrics = await fetchMetrics(user, token);
-  const out = generate(metrics, { season });
+  const mode = input('new-year') || 'auto';
+  const newYear = modes.find(value => value === mode);
+  if (!newYear) throw new Error('new-year expects ' + modes.join(' | '));
+  const out = generate(metrics, { season, newYear });
 
   // expose the tree's identity to later workflow steps
   if (process.env.GITHUB_OUTPUT) {
